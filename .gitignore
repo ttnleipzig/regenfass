@@ -67,3 +67,6 @@
 !/factory
 /factory/jobs/
 /.worktrees/
+
+# macOS Finder metadata (must stay last: later rules win over earlier ones)
+.DS_Store
