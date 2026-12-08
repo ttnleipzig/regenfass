@@ -1,0 +1,72 @@
+name: Installer - PR preview
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: installer-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @ttnleipzig/regenfass-installer build
+      - run: pnpm --filter @ttnleipzig/regenfass-installer lint
+      - run: pnpm --filter @ttnleipzig/regenfass-installer test:run
+      - name: Deploy installer preview
+        id: deploy
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID_INSTALLER }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          test -n "$NETLIFY_AUTH_TOKEN"
+          test -n "$NETLIFY_SITE_ID"
+          CI=true pnpm dlx netlify-cli@23 deploy \
+            --dir=web/installer/dist \
+            --filter @ttnleipzig/regenfass-installer \
+            --alias="installer-pr-$PR_NUMBER" \
+            --context=deploy-preview --json > "$RUNNER_TEMP/installer-preview.json"
+          node --input-type=module <<'JS'
+          import fs from "node:fs";
+          const deployment = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/installer-preview.json", "utf8"));
+          const url = deployment.deploy_url;
+          if (!url || !url.startsWith("https://")) throw new Error("Missing preview URL");
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, "url=" + url + "\n");
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "Installer preview: " + url + "\n");
+          JS
+      - name: Update preview comment
+        uses: actions/github-script@v7
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+        with:
+          script: |
+            const marker = '<!-- regenfass-installer-preview -->';
+            const body = marker + '\nInstaller preview: ' + process.env.PREVIEW_URL +
+              '\n\nCommit: ' + context.payload.pull_request.head.sha;
+            const params = { ...context.repo, issue_number: context.issue.number };
+            const comments = await github.paginate(github.rest.issues.listComments, params);
+            const previous = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
+            if (previous) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: previous.id, body });
+            } else {
+              await github.rest.issues.createComment({ ...params, body });
+            }
