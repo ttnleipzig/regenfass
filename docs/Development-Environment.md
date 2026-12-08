@@ -7,7 +7,7 @@ What you need on a machine (or in a Cloud Agent / Dev Container) to work on rege
 | Tool                | Used for              | Notes                                                              |
 | ------------------- | --------------------- | ------------------------------------------------------------------ |
 | **Node.js** 22+     | All `web/*` packages  | Web CI and deploy jobs use Node 22+                                |
-| **pnpm** 10.x       | Workspace installs    | Repo pins `packageManager: pnpm@10.28.0`; prefer `corepack enable` |
+| **pnpm** 11.x       | Workspace installs    | Repo pins `packageManager: pnpm@11.24.0`; prefer `corepack enable` |
 | **Git**             | Source control        | Conventional Commits (see [Coding Guidelines](Coding-Guidelines))  |
 | **PlatformIO Core** | Firmware build/upload | `pip install platformio` or PlatformIO IDE                         |
 | **Python 3**        | PlatformIO            | CI firmware jobs use Python 3.9                                    |
