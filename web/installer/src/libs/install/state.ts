@@ -5,7 +5,13 @@ import {
 	ConfigField,
 	getLatestConfigVersion,
 } from "@/libs/install/config.ts";
-import { readField, SCPAdapter, writeField } from "@/libs/install/scp";
+import {
+	readField,
+	readOptionalField,
+	SCPAdapter,
+	writeField,
+} from "@/libs/install/scp";
+import { parsePinsDescription, type PinSetting } from "@/libs/install/pins.ts";
 import EncLatin1 from "crypto-js/enc-latin1.js";
 import MD5 from "crypto-js/md5.js";
 import { ESPLoader, LoaderOptions, Transport } from "esptool-js";
@@ -62,10 +68,13 @@ const loadDeviceInfo = async (connection: SCPAdapter): Promise<DeviceInfo> => {
 		readField(connection, field),
 	);
 
+	const pins = await loadPins(connection);
+
 	const info: DeviceInfo = {
 		configVersion,
 		firmwareVersion,
 		config,
+		pins,
 	};
 
 	console.log("Loaded config from device", info);
@@ -73,16 +82,32 @@ const loadDeviceInfo = async (connection: SCPAdapter): Promise<DeviceInfo> => {
 	return info;
 };
 
+const loadPins = async (connection: SCPAdapter): Promise<PinSetting[]> => {
+	const description = await readOptionalField(connection, "pins");
+	if (!description) return [];
+
+	const pins: PinSetting[] = [];
+	for (const pin of parsePinsDescription(description)) {
+		const value = await readField(connection, pin.key);
+		pins.push({ ...pin, value });
+	}
+	return pins;
+};
+
 const writeConfigFieldsToDevice = async (
 	adapter: SCPAdapter,
 	config: Config,
+	pins: PinSetting[],
 	onFieldWritten?: (writtenCount: number, totalFields: number) => void,
 ): Promise<Config> => {
-	const entries = Object.entries(config);
+	const entries: [string, string][] = [
+		...Object.entries(config),
+		...pins.map((pin): [string, string] => [pin.key, pin.value]),
+	];
 	const total = entries.length;
 	for (let i = 0; i < total; i++) {
 		const [key, value] = entries[i]!;
-		await writeField(adapter, key, value.toString());
+		await writeField(adapter, key, value);
 		onFieldWritten?.(i + 1, total);
 	}
 
@@ -145,6 +170,7 @@ export const setupStateMachine = setup({
 					field: ConfigField;
 					value: string;
 			  }
+			| { type: "pins.changeValue"; key: string; value: string }
 			| { type: "config.clear" }
 			| { type: "config.loadFromFile"; config: Config; configVersion?: number }
 			| { type: "config.write" }
@@ -297,16 +323,20 @@ export const setupStateMachine = setup({
 		),
 		writeConfiguration: fromCallback<
 			{ type: string },
-			{ connection: SCPAdapter; configuration: Config }
+			{ connection: SCPAdapter; configuration: Config; pins: PinSetting[] }
 		>(({ sendBack, input }) => {
 			void (async () => {
 				try {
-					if (Object.keys(input.configuration).length === 0) {
+					if (
+						Object.keys(input.configuration).length === 0 &&
+						input.pins.length === 0
+					) {
 						sendBack({ type: "configWrite.progress", progress: 1 });
 					} else {
 						await writeConfigFieldsToDevice(
 							input.connection,
 							input.configuration,
+							input.pins,
 							(written, total) => {
 								sendBack({
 									type: "configWrite.progress",
@@ -443,6 +473,7 @@ export const setupStateMachine = setup({
 								appKey: "",
 								devEUI: "",
 							},
+							pins: [],
 						},
 					}),
 				},
@@ -523,6 +554,7 @@ export const setupStateMachine = setup({
 								configVersion:
 									deviceInfo.configVersion ?? getLatestConfigVersion().version,
 								firmwareVersion: output[0],
+								pins: deviceInfo.pins ?? [],
 							};
 						},
 						connection: ({ context: { connection }, event }) => {
@@ -579,6 +611,16 @@ export const setupStateMachine = setup({
 						},
 					})),
 				},
+				"pins.changeValue": {
+					actions: assign(({ event, context: { deviceInfo } }) => ({
+						deviceInfo: {
+							...deviceInfo,
+							pins: (deviceInfo.pins ?? []).map((pin) =>
+								pin.key === event.key ? { ...pin, value: event.value } : pin,
+							),
+						},
+					})),
+				},
 				"config.clear": {
 					actions: assign({
 						deviceInfo: ({ context: { deviceInfo } }) => {
@@ -590,6 +632,10 @@ export const setupStateMachine = setup({
 							return {
 								...deviceInfo,
 								config: applicableConfig?.getDefaultValues(),
+								pins: (deviceInfo.pins ?? []).map((pin) => ({
+									...pin,
+									value: "",
+								})),
 							};
 						},
 					}),
@@ -628,6 +674,7 @@ export const setupStateMachine = setup({
 				src: "writeConfiguration",
 				input: ({ context: { connection, deviceInfo } }) => ({
 					configuration: deviceInfo.config!,
+					pins: deviceInfo.pins ?? [],
 					connection: connection![1],
 				}),
 			},

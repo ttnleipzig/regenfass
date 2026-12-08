@@ -87,6 +87,21 @@ export const installerDictDe: InstallerDictionary = {
 		loadFromFile: "aus Datei laden",
 		saveToFile: "in Datei speichern",
 		saveToDevice: "Auf Gerät speichern",
+		pinsHeading: "Sensor-Pins",
+		pinsDescription:
+			"Der GPIO, an den jeder Sensor angeschlossen ist. Ändere diese Werte nur, wenn deine Verkabelung vom Standard für dieses Board abweicht.",
+		pinLabels: {
+			hcsr04TriggerPin: "HC-SR04 Trigger",
+			hcsr04EchoPin: "HC-SR04 Echo",
+		},
+		pinPlaceholderDefault: "Standard: {{pin}}",
+		pinPlaceholderNoDefault: "Nicht angeschlossen",
+		pinDefaultHint:
+			"Leer lassen für den Standard des Boards (GPIO {{pin}}) oder „none“ eingeben, um ihn auszuschalten.",
+		pinNoDefaultHint:
+			"Gib die GPIO-Nummer ein, an die der Sensor angeschlossen ist. Leer lassen, um ihn ausgeschaltet zu lassen.",
+		pinInvalid:
+			"Gib eine GPIO-Nummer (zum Beispiel 47) oder „none“ ein, oder lass das Feld leer.",
 	},
 	configWritingConfiguration: {
 		title: "Konfiguration wird geschrieben",
