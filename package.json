@@ -14,7 +14,8 @@
     "build:playground": "pnpm --filter @ttnleipzig/regenfass-playground build",
     "test:playground": "pnpm --filter @ttnleipzig/regenfass-playground test:coverage",
     "test": "pnpm --filter @ttnleipzig/regenfass-installer test:run",
-    "lint": "pnpm --filter @ttnleipzig/regenfass-installer lint"
+    "lint": "pnpm --filter @ttnleipzig/regenfass-installer lint",
+    "factory:dashboard": "python3 -m http.server 8000 --bind 127.0.0.1 --directory factory"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
