@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.4](https://github.com/ttnleipzig/regenfass/compare/0.0.3...0.0.4) (2026-12-08)
+
+
+### Chores
+
+* install software factory ([684b455](https://github.com/ttnleipzig/regenfass/commit/684b455313addb8e6aa9c2872d3664b7d31a7d27))
+
 ## [0.0.3](https://github.com/ttnleipzig/regenfass/compare/0.0.2...0.0.3) (2026-11-10)
 
 
