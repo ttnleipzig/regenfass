@@ -31,8 +31,7 @@ This component accepts no props - it manages the installer state internally usin
 
 Before flashing, choose the PlatformIO environment that matches your board and
 sensor. The installer reads the environment names from `firmware/platformio.ini`
-at build time. This includes the Heltec WiFi LoRa 32 V3, AZ-Delivery DevKit V4,
-and IoT-PostBox v1 variants defined there.
+at build time. This includes the Heltec WiFi LoRa 32 V3 variants defined there.
 
 The firmware version list contains only stable GitHub releases that publish
 `regenfass-<tag>-<environment>.zip` for the selected environment. Changing the

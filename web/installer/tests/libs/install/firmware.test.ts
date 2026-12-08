@@ -53,7 +53,7 @@ describe("firmware release artifacts", () => {
 					release("other-board", {
 						assets: [
 							{
-								name: "regenfass-other-board-az-delivery-devkit-v4_HCSR04.zip",
+								name: "regenfass-other-board-heltec_wifi_lora_32_V3_VL53L0X.zip",
 							},
 						],
 					}),
@@ -65,7 +65,7 @@ describe("firmware release artifacts", () => {
 			{ version: "1.2.2", environments: [environment] },
 			{
 				version: "other-board",
-				environments: ["az-delivery-devkit-v4_HCSR04"],
+				environments: ["heltec_wifi_lora_32_V3_VL53L0X"],
 			},
 		]);
 	});
@@ -215,25 +215,28 @@ describe("firmware download proxy", () => {
 });
 
 describe("PlatformIO board and sensor selection", () => {
-	it("includes all seven configured environments", () => {
-		expect(firmwareEnvironments).toHaveLength(7);
-		expect(firmwareEnvironments).toContain("IoT-PostBox_v1_VL53L1X");
-		expect(firmwareEnvironments).toContain("az-delivery-devkit-v4_VL53L1X");
+	it("includes all four configured environments", () => {
+		expect(firmwareEnvironments).toEqual([
+			"heltec_wifi_lora_32_V3_HCSR04",
+			"heltec_wifi_lora_32_V3_VL53L1X",
+			"heltec_wifi_lora_32_V3_DS18B20",
+			"heltec_wifi_lora_32_V3_VL53L0X",
+		]);
 	});
 	it("offers only releases containing the selected environment", () => {
 		const releases = [
 			{
 				version: "1.2.3",
-				environments: [environment, "az-delivery-devkit-v4_HCSR04"],
+				environments: [environment, "heltec_wifi_lora_32_V3_VL53L0X"],
 			},
 			{ version: "1.2.2", environments: [environment] },
 		];
 		expect(
-			versionsForEnvironment(releases, "az-delivery-devkit-v4_HCSR04"),
+			versionsForEnvironment(releases, "heltec_wifi_lora_32_V3_VL53L0X"),
 		).toEqual(["1.2.3"]);
-		expect(versionsForEnvironment(releases, "IoT-PostBox_v1_VL53L1X")).toEqual(
-			[],
-		);
+		expect(
+			versionsForEnvironment(releases, "heltec_wifi_lora_32_V3_DS18B20"),
+		).toEqual([]);
 		expect(versionsForEnvironment(releases, null)).toEqual([]);
 	});
 	it.each(firmwareEnvironments)(
