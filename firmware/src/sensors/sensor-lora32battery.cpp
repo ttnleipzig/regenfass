@@ -1,6 +1,8 @@
 
 #include <Arduino.h>
 
+#if FEATURE_LORA32_VBAT
+
 namespace Sensor {
     namespace Lora32Battery {
 
@@ -22,3 +24,5 @@ namespace Sensor {
         }
     }
 }
+
+#endif
