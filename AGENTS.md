@@ -30,7 +30,7 @@ When in doubt, limit changes to the area the task actually touches (firmware vs 
 
 ## Package manager and commands
 
-- Use **pnpm** for Node work. Root pins `packageManager: pnpm@10.28.0`.
+- Use **pnpm** for Node work. Root pins `packageManager: pnpm@11.24.0`.
 - **Install from the repository root**: `pnpm install` (workspace covers `web/*`).
 - Run scripts via root helpers (`pnpm dev:installer`, `pnpm build`, `pnpm test`, `pnpm lint`) or filters (`pnpm --filter @ttnleipzig/regenfass-installer …`), or `cd web/installer && pnpm …`.
 - Typical installer workflows: `pnpm dev` / `build` / `test:run` / `lint` from `web/installer`.
@@ -212,7 +212,7 @@ Setup and validation inside a job worktree:
 
 ## Cursor Cloud specific instructions
 
-- **Node / pnpm:** Node 22+ works; pnpm is pinned via root `packageManager` (`pnpm@10.28.0`). Prefer Corepack (`corepack enable`) so installs match the lockfile.
+- **Node / pnpm:** Node 22+ works; pnpm is pinned via root `packageManager` (`pnpm@11.24.0`). Prefer Corepack (`corepack enable`) so installs match the lockfile.
 - **Dependency refresh:** run `pnpm install` from the **repository root** (pnpm workspace). There is **no** top-level `installer/` package — the app lives under `web/installer`.
 - **What must run for installer web work:** only the installer Vite app (`pnpm dev:installer` → **5173**). `@regenfass/brand` is a workspace library (no separate server). Dashboard/Postgres (`web/dashboard`), PlatformIO firmware, homepage/docs/playground are optional for installer UI work.
 - **Other web apps (optional):** `pnpm dev:playground` → 5177, `pnpm dev:homepage` → 5175, `pnpm dev:docs` → 5176.
