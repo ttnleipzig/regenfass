@@ -85,6 +85,20 @@ Some settings cannot ship inside the binary releases because they belong to the 
 
 The web [installer](https://install.regenfass.eu) is the intended path for writing these values via Serial Configuration Protocol (SCP).
 
+### Sensor pins
+
+Sensor GPIOs are settings, not build flags, so one binary works with different wiring. Each board build only compiles in a default per pin (for example `-D HCSR04_TRIGGER_PIN_DEFAULT=48`).
+
+| Value         | Meaning                                       |
+| ------------- | --------------------------------------------- |
+| empty         | Use the board default (off if there is none)  |
+| a GPIO number | Use that pin, if the chip supports it         |
+| `none`        | Turn the pin off, even if there is a default  |
+
+`pins?` returns every pin in the current build as `key:capability:default`, separated by commas, for example `pins=hcsr04EchoPin:input:47,hcsr04TriggerPin:output:48`. The installer uses it to show a "Sensor pins" section. Older firmware answers with an error, and the installer then hides the section.
+
+To give a sensor a configurable pin, add the key to `CONFIG_PROPERTIES` in `config.h` and declare a `Configuration::ConfiguredPin` for it in the sensor code.
+
 ## Related
 
 * [Architecture](Architecture)

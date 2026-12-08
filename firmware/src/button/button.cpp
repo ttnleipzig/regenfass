@@ -1,6 +1,8 @@
 // Libraries
 #include <Arduino.h>
 
+#ifdef BUTTON_PIN
+
 namespace Button
 {
     void setup()
@@ -17,3 +19,5 @@ namespace Button
         //     log_v("released");
     }
 } // namespace Button
+
+#endif

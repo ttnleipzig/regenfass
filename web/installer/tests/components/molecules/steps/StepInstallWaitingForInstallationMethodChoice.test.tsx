@@ -15,7 +15,7 @@ describe("StepInstallWaitingForInstallationMethodChoice", () => {
 		}),
 		context: {
 			targetFirmwareVersion: "1.0.0",
-			targetEnvironment: "az-delivery-devkit-v4_HCSR04",
+			targetEnvironment: "heltec_wifi_lora_32_V3_VL53L0X",
 			upstreamVersions: ["1.0.0", "1.1.0", "2.0.0"],
 		},
 	};
@@ -163,7 +163,7 @@ describe("StepInstallWaitingForInstallationMethodChoice", () => {
 			screen.getByRole("button", { name: /^Select board and sensor/ }),
 		).toBeInTheDocument();
 		expect(
-			screen.getByText("az-delivery-devkit-v4_HCSR04"),
+			screen.getByText("heltec_wifi_lora_32_V3_VL53L0X"),
 		).toBeInTheDocument();
 	});
 
@@ -172,7 +172,7 @@ describe("StepInstallWaitingForInstallationMethodChoice", () => {
 			...mockState,
 			context: {
 				...mockState.context,
-				targetEnvironment: "IoT-PostBox_v1_VL53L1X",
+				targetEnvironment: "heltec_wifi_lora_32_V3_DS18B20",
 				targetFirmwareVersion: null,
 				upstreamVersions: [],
 			},

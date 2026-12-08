@@ -1,3 +1,5 @@
+import type { PinSetting } from "./pins.ts";
+
 export type ConfigField = "appEUI" | "appKey" | "devEUI";
 
 type GetDefaultValues<Fields extends ConfigField[]> = () => Record<
@@ -71,4 +73,5 @@ export type DeviceInfo = {
 	firmwareVersion: string;
 	configVersion: number;
 	config: Config;
+	pins: PinSetting[];
 };

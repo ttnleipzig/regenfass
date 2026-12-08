@@ -107,7 +107,11 @@ export class SCPAdapter extends EventEmitter<SCPReaderEvents> {
 				}
 			}
 		} catch (err) {
-			console.error(err);
+			console.error("[SCPAdapter] serial read failed, stopping:", err);
+			this.stop();
+			this.#timeout = null;
+			this.emit("done");
+			return;
 		}
 
 		// emit("line") can call stop() synchronously; do not schedule another pump then.
@@ -157,6 +161,37 @@ export const readField = async (
 			adapter.stop();
 			reject(new Error(`Timeout waiting for field ${field}`));
 		}, 5000);
+	});
+
+	adapter.write({ type: SDPLineType.GET, key: field });
+
+	return promise;
+};
+
+export const readOptionalField = async (
+	adapter: SCPAdapter,
+	field: string
+): Promise<string | null> => {
+	adapter.start();
+
+	const promise = new Promise<string | null>((resolve) => {
+		let settled = false;
+		const settle = (value: string | null) => {
+			if (settled) return;
+			settled = true;
+			adapter.stop();
+			resolve(value);
+		};
+
+		adapter.on("line", (line) => {
+			if (line.type !== SDPLineType.SET) return;
+			if (line.key === field) settle(line.value.trim());
+			else if (line.key === "error") settle(null);
+		});
+
+		adapter.on("done", () => settle(null));
+
+		setTimeout(() => settle(null), 5000);
 	});
 
 	adapter.write({ type: SDPLineType.GET, key: field });

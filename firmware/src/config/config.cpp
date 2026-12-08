@@ -1,5 +1,6 @@
 #include "../version.h"
 #include "config.h"
+#include "configured-pin.h"
 #include <LittleFS.h>
 
 namespace Configuration
@@ -63,6 +64,13 @@ namespace Configuration
                     return;
                 }
 
+                if (strcmp(l->as.k, "pins") == 0)
+                {
+                    const auto outputLine = scp_line_new(SCPLineType::SET, "pins", ConfiguredPin::describeAll().c_str());
+                    Serial.println(scp_line_to_string(outputLine));
+                    return;
+                }
+
                 auto outputLine = _config.applyGet(l);
                 if (outputLine == nullptr)
                 {
@@ -113,7 +121,7 @@ namespace Configuration
             auto l = scp_line_parse(line.c_str());
             if (l == nullptr)
             {
-                Serial.printf("Failed to parse line: %s", line);
+                Serial.printf("Failed to parse line: %s\n", line.c_str());
                 continue;
             }
 

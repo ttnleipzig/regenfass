@@ -1,7 +1,7 @@
 #pragma once
 
 #include <keyhandler.h>
-#include <config.h>
+#include "../config/config.h"
 #include "./protocol.h"
 
 namespace Lora

@@ -18,6 +18,10 @@ import {
 	AlertTitle,
 	TextFieldHex,
 	Button,
+	TextFieldDescription,
+	TextFieldErrorMessage,
+	TextFieldInput,
+	TextFieldLabel,
 	TextFieldRoot,
 } from "@regenfass/brand";
 import {
@@ -27,6 +31,11 @@ import {
 	OTPFieldSlot,
 } from "@regenfass/brand";
 import { useInstallerT } from "@/i18n/index.ts";
+import {
+	isValidPinValue,
+	normalizePinValue,
+	type PinSetting,
+} from "@/libs/install/pins.ts";
 
 interface StepProps {
 	state: any;
@@ -132,8 +141,64 @@ function HexOtp16(props: {
 	);
 }
 
+const KNOWN_PIN_LABELS = ["hcsr04TriggerPin", "hcsr04EchoPin"] as const;
+type KnownPinLabel = (typeof KNOWN_PIN_LABELS)[number];
+
+const isKnownPinLabel = (key: string): key is KnownPinLabel =>
+	(KNOWN_PIN_LABELS as readonly string[]).includes(key);
+
+function PinField(props: {
+	pin: PinSetting;
+	onValueChange: (value: string) => void;
+}) {
+	const t = useInstallerT();
+	const inputId = () => `pin-${props.pin.key}`;
+	const label = () =>
+		isKnownPinLabel(props.pin.key)
+			? t(`configEditing.pinLabels.${props.pin.key}`)
+			: props.pin.key;
+	const invalid = () => !isValidPinValue(props.pin.value);
+	const hint = () =>
+		props.pin.defaultPin === null
+			? t("configEditing.pinNoDefaultHint")
+			: t("configEditing.pinDefaultHint", { pin: props.pin.defaultPin });
+
+	return (
+		<TextFieldRoot
+			class="space-y-2"
+			value={props.pin.value}
+			onChange={(value) => props.onValueChange(normalizePinValue(value))}
+			validationState={invalid() ? "invalid" : "valid"}
+		>
+			<TextFieldLabel for={inputId()}>
+				<span class="font-mono text-xs text-muted-foreground">{label()}</span>
+			</TextFieldLabel>
+			<TextFieldInput
+				id={inputId()}
+				name={props.pin.key}
+				class="max-w-[12rem] font-mono"
+				inputMode="numeric"
+				autocomplete="off"
+				placeholder={
+					props.pin.defaultPin === null
+						? t("configEditing.pinPlaceholderNoDefault")
+						: t("configEditing.pinPlaceholderDefault", {
+								pin: props.pin.defaultPin,
+							})
+				}
+			/>
+			<Show when={!invalid()}>
+				<TextFieldDescription>{hint()}</TextFieldDescription>
+			</Show>
+			<TextFieldErrorMessage>{t("configEditing.pinInvalid")}</TextFieldErrorMessage>
+		</TextFieldRoot>
+	);
+}
+
 export default function StepConfigEditing(props: StepProps) {
 	const t = useInstallerT();
+	const pins = (): PinSetting[] => props.state.context.deviceInfo.pins ?? [];
+	const pinsValid = () => pins().every((pin) => isValidPinValue(pin.value));
 	const [importError, setImportError] = createSignal<string | null>(null);
 	let fileInputRef: HTMLInputElement | undefined;
 
@@ -244,6 +309,39 @@ export default function StepConfigEditing(props: StepProps) {
 				</TextFieldRoot>
 			</div>
 
+			<Show when={pins().length > 0}>
+				<section
+					class="mt-8 space-y-6 border-t border-border pt-6"
+					aria-labelledby="pins-heading"
+				>
+					<div class="space-y-1.5">
+						<h3
+							id="pins-heading"
+							class="text-sm font-semibold leading-tight tracking-tight text-foreground"
+						>
+							{t("configEditing.pinsHeading")}
+						</h3>
+						<p class="max-w-prose text-sm leading-relaxed text-muted-foreground">
+							{t("configEditing.pinsDescription")}
+						</p>
+					</div>
+					<For each={pins()}>
+						{(pin) => (
+							<PinField
+								pin={pin}
+								onValueChange={(value) =>
+									props.emitEvent({
+										type: "pins.changeValue",
+										key: pin.key,
+										value,
+									})
+								}
+							/>
+						)}
+					</For>
+				</section>
+			</Show>
+
 			<Show when={importError()}>
 				{(message) => (
 					<AlertInline variant="destructive" class="mt-6">
@@ -299,6 +397,7 @@ export default function StepConfigEditing(props: StepProps) {
 				</div>
 				<Button
 					class="gap-1.5 sm:min-w-[7rem]"
+					disabled={!pinsValid()}
 					onClick={() => props.emitEvent({ type: "config.next" })}
 				>
 					<IconDeviceFloppy aria-hidden={true} size={16} strokeWidth={1.75} />

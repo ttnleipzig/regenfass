@@ -442,4 +442,91 @@ describe("StepConfigEditing", () => {
     fireEvent.click(button);
     expect(mockEmitEvent).toHaveBeenCalledWith({ type: "config.next" });
   });
+
+  describe("sensor pins", () => {
+    const stateWithPins = (
+      pins: Array<{
+        key: string;
+        capability: "input" | "output" | "analog";
+        defaultPin: number | null;
+        value: string;
+      }>,
+    ) => ({
+      context: {
+        deviceInfo: { ...mockState.context.deviceInfo, pins },
+      },
+    });
+
+    it("hides the pin section when the firmware reports no pins", () => {
+      render(() => (
+        <StepConfigEditing state={mockState} emitEvent={mockEmitEvent} />
+      ));
+      expect(screen.queryByText("Sensor pins")).not.toBeInTheDocument();
+    });
+
+    it("renders a labelled field with the board default as placeholder", () => {
+      render(() => (
+        <StepConfigEditing
+          state={stateWithPins([
+            { key: "hcsr04TriggerPin", capability: "output", defaultPin: 48, value: "" },
+          ])}
+          emitEvent={mockEmitEvent}
+        />
+      ));
+      expect(screen.getByText("Sensor pins")).toBeInTheDocument();
+      const input = screen.getByLabelText("HC-SR04 trigger") as HTMLInputElement;
+      expect(input.placeholder).toBe("Default: 48");
+      expect(input.value).toBe("");
+    });
+
+    it("falls back to the raw key for unknown pins", () => {
+      render(() => (
+        <StepConfigEditing
+          state={stateWithPins([
+            { key: "fooPin", capability: "input", defaultPin: null, value: "3" },
+          ])}
+          emitEvent={mockEmitEvent}
+        />
+      ));
+      const input = screen.getByLabelText("fooPin") as HTMLInputElement;
+      expect(input.value).toBe("3");
+      expect(input.placeholder).toBe("Not connected");
+    });
+
+    it("emits pins.changeValue with a normalized value", () => {
+      render(() => (
+        <StepConfigEditing
+          state={stateWithPins([
+            { key: "hcsr04EchoPin", capability: "input", defaultPin: 47, value: "" },
+          ])}
+          emitEvent={mockEmitEvent}
+        />
+      ));
+      fireEvent.input(screen.getByLabelText("HC-SR04 echo"), {
+        target: { value: " NONE" },
+      });
+      expect(mockEmitEvent).toHaveBeenCalledWith({
+        type: "pins.changeValue",
+        key: "hcsr04EchoPin",
+        value: "none",
+      });
+    });
+
+    it("shows an error and disables saving for an invalid pin", () => {
+      render(() => (
+        <StepConfigEditing
+          state={stateWithPins([
+            { key: "hcsr04EchoPin", capability: "input", defaultPin: 47, value: "abc" },
+          ])}
+          emitEvent={mockEmitEvent}
+        />
+      ));
+      expect(
+        screen.getByText(
+          "Enter a GPIO number (for example 47), “none”, or leave the field empty.",
+        ),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Save to device" })).toBeDisabled();
+    });
+  });
 });

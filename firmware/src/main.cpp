@@ -145,11 +145,15 @@ void loop()
 #endif
 
 #if FEATURE_SENSOR_HCSR04
-        data_points.push_back(Lora::Protocol::DataPoint{
-            .measurement_type = Lora::Protocol::MeasurementType::Distance,
-            .channel_id = Lora::Protocol::ChannelID::_2,
-            .value = Sensor::HCSR04::measureDistanceCm(),
-        });
+        const float hcsr04_distance = Sensor::HCSR04::measureDistanceCm();
+        if (!isnan(hcsr04_distance))
+        {
+            data_points.push_back(Lora::Protocol::DataPoint{
+                .measurement_type = Lora::Protocol::MeasurementType::Distance,
+                .channel_id = Lora::Protocol::ChannelID::_2,
+                .value = hcsr04_distance,
+            });
+        }
 #endif
 
 #if FEATURE_SENSOR_VL53L0X
