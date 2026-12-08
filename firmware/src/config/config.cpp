@@ -1,5 +1,6 @@
 #include "../version.h"
 #include "config.h"
+#include "configured-pin.h"
 #include <LittleFS.h>
 
 namespace Configuration
@@ -59,6 +60,13 @@ namespace Configuration
                 if (strcmp(l->as.k, "configVersion") == 0)
                 {
                     const auto outputLine = scp_line_new(SCPLineType::SET, "configVersion", REGENFASS_CONFIG_VERSION);
+                    Serial.println(scp_line_to_string(outputLine));
+                    return;
+                }
+
+                if (strcmp(l->as.k, "pins") == 0)
+                {
+                    const auto outputLine = scp_line_new(SCPLineType::SET, "pins", ConfiguredPin::describeAll().c_str());
                     Serial.println(scp_line_to_string(outputLine));
                     return;
                 }
