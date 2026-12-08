@@ -8,7 +8,9 @@
     X(appEUI)                \
     X(appKey)                \
     X(devEUI)                \
-    X(publishInterval)
+    X(publishInterval)       \
+    X(hcsr04TriggerPin)      \
+    X(hcsr04EchoPin)
 
 #define REGENFASS_CONFIG_VERSION "1"
 
