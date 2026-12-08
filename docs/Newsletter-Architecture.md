@@ -71,7 +71,9 @@ Brevo administration and automation settings are available at:
 1. A visitor opens the newsletter form on the homepage, documentation site, or installer.
 2. The form sends the email address and active locale to the central subscription function over HTTPS.
 3. The function validates the request and upserts the subscriber through the authenticated Listmonk API.
-4. Listmonk adds the subscriber to the **Regenfass News** list and applies its configured subscription process.
+4. A new address is created as unconfirmed on the **Regenfass News** list for the chosen language, and Listmonk sends the opt-in (confirmation) email itself.
+5. For an existing address that is not yet confirmed on that list, the function adds it to the list as unconfirmed (if it isn't on it yet or had unsubscribed) and calls Listmonk's opt-in endpoint, so the confirmation email goes out again.
+6. An address that is already confirmed on the list gets no further email.
 
 ### Maintaining the list
 
