@@ -178,6 +178,38 @@ chore(deps): bump vite in installer
 - SolidJS: <https://www.solidjs.com/>
 - PlatformIO: <https://platformio.org/>
 
+## Software factory
+
+`/factory run` builds every open GitHub issue labeled `factory` through
+intake → spec → build → gate → review → approve, one PR per issue. State is in
+`factory/jobs/` (gitignored); `factory/bin/job` is its only writer. Checks:
+`factory/checks.sh`. Dashboard: `cd factory && python3 -m http.server`, then
+open http://localhost:8000/dashboard.html.
+
+Each job works in its own git worktree, a full checkout of the repo at
+`.worktrees/<job-id>` (gitignored). A tool run from the repo root that doesn't
+read `.gitignore` sees those copies too; exclude `.worktrees/` in its config.
+
+Setup and validation inside a job worktree:
+
+- **Fresh checkout:** a worktree has no `node_modules`. Run
+  `pnpm install --frozen-lockfile` from the worktree root (no env files are
+  needed for the web apps; never commit `.env`, `firmware/secrets.ini` or
+  `firmware/platformio.local.ini`).
+- **Dev server on a given port:** the factory assigns each agent a port. Start
+  the installer with `pnpm --filter @ttnleipzig/regenfass-installer dev --port <port>`
+  (other apps: `pnpm --filter <package> dev --port <port>`; the playground at
+  `web/playground` is the component gallery).
+- **Validation:** `bash factory/checks.sh` runs the same steps as
+  `.github/workflows/web-ci.yml`: version-sync check, `pnpm -r --filter "./web/**" --if-present run build`,
+  installer unit tests (`test:run`), installer lint (`tsc --noEmit` and markdownlint).
+  It does **not** cover Playwright E2E, the playground coverage check or the
+  firmware (`pio run` from `firmware/`, needs PlatformIO); those run in GitHub CI
+  or need a human.
+- **Generated docs:** `pnpm build` regenerates `web/installer/docs/COMPONENTS.md`
+  (timestamp footer). `factory/checks.sh` resets it afterwards; don't commit a
+  timestamp-only change to it.
+
 ## Cursor Cloud specific instructions
 
 - **Node / pnpm:** Node 22+ works; pnpm is pinned via root `packageManager` (`pnpm@10.28.0`). Prefer Corepack (`corepack enable`) so installs match the lockfile.

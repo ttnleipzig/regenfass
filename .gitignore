@@ -59,3 +59,11 @@
 /blob-report/
 /playwright/.cache/
 /node_modules
+
+# Software factory (see AGENTS.md). The skill, agents and factory/ are part of
+# the project; only runtime state and per-job worktrees stay local.
+!/.claude
+/.claude/settings.local.json
+!/factory
+/factory/jobs/
+/.worktrees/
