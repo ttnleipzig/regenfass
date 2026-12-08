@@ -1,9 +1,4 @@
-const ConfigField = {
-	appEUI: "appEUI",
-	appKey: "appKey",
-	devEUI: "devEUI",
-} as const;
-export type ConfigField = keyof typeof ConfigField;
+export type ConfigField = "appEUI" | "appKey" | "devEUI";
 
 type GetDefaultValues<Fields extends ConfigField[]> = () => Record<
 	Fields[number],
@@ -57,7 +52,7 @@ const configV1 = makeConfig(
 
 		return { appEUI, appKey, devEUI };
 	},
-	(config) => {
+	(_config) => {
 		throw new Error("No newer version that config v1 implemented");
 	},
 	() => {

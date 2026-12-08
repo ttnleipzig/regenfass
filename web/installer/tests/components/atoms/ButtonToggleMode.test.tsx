@@ -32,7 +32,7 @@ describe("ButtonToggleMode", () => {
     try {
       localStorage.removeItem("theme");
       localStorage.removeItem("kb-color-mode");
-    } catch {}
+    } catch { /* Storage may be unavailable in the test environment. */ }
     // Reset document classes
     document.documentElement.classList.remove("dark");
     document.documentElement.removeAttribute("data-kb-theme");
@@ -43,7 +43,7 @@ describe("ButtonToggleMode", () => {
     try {
       localStorage.removeItem("theme");
       localStorage.removeItem("kb-color-mode");
-    } catch {}
+    } catch { /* Storage may be unavailable in the test environment. */ }
   });
 
   it("renders toggle button", () => {
@@ -78,7 +78,7 @@ describe("ButtonToggleMode", () => {
     // Clear localStorage before test
     try {
       localStorage.removeItem("theme");
-    } catch {}
+    } catch { /* Storage may be unavailable in the test environment. */ }
     
     // Mock localStorage.setItem to track calls
     const setItemSpy = vi.spyOn(Storage.prototype, "setItem");

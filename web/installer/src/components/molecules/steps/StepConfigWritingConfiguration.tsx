@@ -14,14 +14,11 @@ interface StepProps {
 	emitEvent: (event: any) => void;
 }
 
-export default function StepConfigWritingConfiguration({
-	state,
-	emitEvent: _emitEvent,
-}: StepProps) {
+export default function StepConfigWritingConfiguration(props: StepProps) {
 	const t = useInstallerT();
 
 	const progressRatio = createMemo(() => {
-		const p = state.context?.configWriteProgress;
+		const p = props.state.context?.configWriteProgress;
 		if (typeof p !== "number" || Number.isNaN(p)) {
 			return 0;
 		}

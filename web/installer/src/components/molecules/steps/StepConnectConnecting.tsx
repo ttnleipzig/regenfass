@@ -10,10 +10,7 @@ interface StepProps {
 	emitEvent: (event: any) => void;
 }
 
-export default function StepConnectConnecting({
-	state: _state,
-	emitEvent: _emitEvent,
-}: StepProps) {
+export default function StepConnectConnecting(_props: StepProps) {
 	const t = useInstallerT();
 
 	return (

@@ -11,7 +11,7 @@ import type { FormProps, InstallerStateNames } from "./types";
 const LoadingComponent: Component<FormProps> = (_props) => (
   <div class="flex items-center justify-center min-h-64">
     <div class="text-center">
-      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4" />
       <p class="text-gray-600">Lade...</p>
     </div>
   </div>
@@ -20,7 +20,7 @@ const LoadingComponent: Component<FormProps> = (_props) => (
 const ProgressComponent: Component<FormProps & { message?: string }> = (props) => (
   <div class="flex items-center justify-center min-h-64">
     <div class="text-center">
-      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto mb-4"></div>
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto mb-4" />
       <p class="text-gray-600">{props.message || "Verarbeite..."}</p>
     </div>
   </div>

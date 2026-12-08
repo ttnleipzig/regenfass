@@ -39,7 +39,7 @@ describe("State to Form Mapping Unit Tests", () => {
     });
 
     it("maps states to valid component functions", () => {
-      Object.entries(stateToFormMap).forEach(([state, component]) => {
+      Object.entries(stateToFormMap).forEach(([_state, component]) => {
         expect(typeof component).toBe("function");
       });
     });

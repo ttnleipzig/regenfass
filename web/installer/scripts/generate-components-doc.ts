@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 
-import { Project, SourceFile, Node, SyntaxKind } from 'ts-morph';
+import { Project, SourceFile, Node, _SyntaxKind } from 'ts-morph';
 import glob from 'fast-glob';
 import * as path from 'path';
 import * as fs from 'fs';
@@ -546,7 +546,7 @@ Generated on ${new Date().toLocaleString('en-US', {
     }
 
     // Import example
-    const importPath = component.relativePath.replace(/\.tsx?$/, '').replace(/\/index$/, '');
+    const _importPath = component.relativePath.replace(/\.tsx?$/, '').replace(/\/index$/, '');
     markdown += `**Import:**\n\n\`\`\`typescript\nimport { ${component.name} } from '@regenfass/brand';\n\`\`\`\n\n`;
 
     return markdown;

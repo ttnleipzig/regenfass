@@ -13,10 +13,7 @@ interface StepProps {
 	emitEvent: (event: any) => void;
 }
 
-export default function StepConnectReadingVersion({
-	state,
-	emitEvent: _emitEvent,
-}: StepProps) {
+export default function StepConnectReadingVersion(props: StepProps) {
 	const t = useInstallerT();
 
 	return (
@@ -33,7 +30,7 @@ export default function StepConnectReadingVersion({
 				title={t("shared.paginatorTitle")}
 				steps={installationSteps(t)}
 				listAriaLabel={t("shared.paginatorListAriaLabel")}
-				activeStep={getInstallationActiveStep(state)}
+				activeStep={getInstallationActiveStep(props.state)}
 			/>
 		</div>
 	);
