@@ -107,7 +107,11 @@ export class SCPAdapter extends EventEmitter<SCPReaderEvents> {
 				}
 			}
 		} catch (err) {
-			console.error(err);
+			console.error("[SCPAdapter] serial read failed, stopping:", err);
+			this.stop();
+			this.#timeout = null;
+			this.emit("done");
+			return;
 		}
 
 		// emit("line") can call stop() synchronously; do not schedule another pump then.

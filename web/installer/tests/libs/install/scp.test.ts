@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { describe, expect, it } from "vitest";
-import { readOptionalField, SCPAdapter } from "@/libs/install/scp.ts";
+import { describe, expect, it, vi } from "vitest";
+import { readField, readOptionalField, SCPAdapter } from "@/libs/install/scp.ts";
 
 const fakeDevice = (respond: (request: string) => string) => {
 	let push: (chunk: Uint8Array) => void = () => {};
@@ -29,5 +29,33 @@ describe("readOptionalField", () => {
 	it("returns null when the device answers with an error", async () => {
 		const adapter = fakeDevice(() => "error=invalid key");
 		await expect(readOptionalField(adapter, "pins")).resolves.toBeNull();
+	});
+});
+
+describe("SCPAdapter on a lost device", () => {
+	const lostDevice = () => {
+		const readable = new ReadableStream<Uint8Array>({
+			start(controller) {
+				controller.error(new DOMException("The device has been lost.", "NetworkError"));
+			},
+		});
+		const writable = new WritableStream<Uint8Array>();
+		return new SCPAdapter(readable, writable);
+	};
+
+	it("fails the read once instead of retrying forever", async () => {
+		const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+		await expect(readField(lostDevice(), "version")).rejects.toThrow(
+			"Failed to read field version",
+		);
+		await new Promise((resolve) => setTimeout(resolve, 50));
+		expect(consoleError).toHaveBeenCalledTimes(1);
+		consoleError.mockRestore();
+	});
+
+	it("resolves optional reads to null", async () => {
+		vi.spyOn(console, "error").mockImplementation(() => {});
+		await expect(readOptionalField(lostDevice(), "pins")).resolves.toBeNull();
+		vi.restoreAllMocks();
 	});
 });
