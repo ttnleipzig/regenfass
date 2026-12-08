@@ -113,7 +113,7 @@ namespace Configuration
             auto l = scp_line_parse(line.c_str());
             if (l == nullptr)
             {
-                Serial.printf("Failed to parse line: %s", line);
+                Serial.printf("Failed to parse line: %s\n", line.c_str());
                 continue;
             }
 
