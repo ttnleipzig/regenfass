@@ -21,9 +21,9 @@ function isUsbConnectionError(error: unknown) {
 	);
 }
 
-export default function StepFinishShowingError({ state, emitEvent }: StepProps) {
+export default function StepFinishShowingError(props: StepProps) {
 	const t = useInstallerT();
-	const error = state.context.error as unknown;
+	const error = props.state.context.error as unknown;
 	const usbError = isUsbConnectionError(error);
 
 	return (
@@ -41,7 +41,7 @@ export default function StepFinishShowingError({ state, emitEvent }: StepProps) 
 				</AlertDescription>
 			</AlertInline>
 			<div class="pt-1">
-				<Button onClick={() => emitEvent({ type: "restart" })}>
+				<Button onClick={() => props.emitEvent({ type: "restart" })}>
 					{t("finishShowingError.restart")}
 				</Button>
 			</div>

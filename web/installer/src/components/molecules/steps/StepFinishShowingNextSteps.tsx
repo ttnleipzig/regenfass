@@ -13,11 +13,8 @@ interface StepProps {
 	emitEvent: (event: any) => void;
 }
 
-export default function StepFinishShowingNextSteps({
-	state,
-	emitEvent,
-}: StepProps) {
-	void state;
+export default function StepFinishShowingNextSteps(props: StepProps) {
+	void props.state;
 	const t = useInstallerT();
 
 	return (
@@ -80,7 +77,7 @@ export default function StepFinishShowingNextSteps({
 				<Button
 					variant="outline"
 					class="w-full sm:w-auto"
-					onClick={() => emitEvent({ type: "restart" })}
+					onClick={() => props.emitEvent({ type: "restart" })}
 				>
 					{t("finishShowingNextSteps.flashAnotherDevice")}
 				</Button>

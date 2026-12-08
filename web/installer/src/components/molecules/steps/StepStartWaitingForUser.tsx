@@ -21,7 +21,7 @@ interface StepProps {
 	emitEvent: (event: any) => void;
 }
 
-export default function StepStartWaitingForUser({ state, emitEvent }: StepProps) {
+export default function StepStartWaitingForUser(props: StepProps) {
 	const t = useInstallerT();
 
 	return (
@@ -87,14 +87,14 @@ export default function StepStartWaitingForUser({ state, emitEvent }: StepProps)
 					title={t("shared.paginatorTitle")}
 					steps={installationSteps(t)}
 					listAriaLabel={t("shared.paginatorListAriaLabel")}
-					activeStep={getInstallationActiveStep(state)}
+					activeStep={getInstallationActiveStep(props.state)}
 				/>
 
 				<div class="flex justify-stretch sm:justify-end">
 					<Button
 						class="w-full sm:w-auto"
 						size="lg"
-						onClick={() => emitEvent({ type: "start.next" })}
+						onClick={() => props.emitEvent({ type: "start.next" })}
 					>
 						{t("startWaitingForUser.next")}
 					</Button>

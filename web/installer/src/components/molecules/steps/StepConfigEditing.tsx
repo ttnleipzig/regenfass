@@ -132,7 +132,7 @@ function HexOtp16(props: {
 	);
 }
 
-export default function StepConfigEditing({ state, emitEvent }: StepProps) {
+export default function StepConfigEditing(props: StepProps) {
 	const t = useInstallerT();
 	const [importError, setImportError] = createSignal<string | null>(null);
 	let fileInputRef: HTMLInputElement | undefined;
@@ -150,7 +150,7 @@ export default function StepConfigEditing({ state, emitEvent }: StepProps) {
 		setImportError(null);
 		try {
 			const { config, configVersion } = await readConfigFromFile(file);
-			emitEvent({
+			props.emitEvent({
 				type: "config.loadFromFile",
 				config,
 				...(configVersion != null ? { configVersion } : {}),
@@ -185,10 +185,10 @@ export default function StepConfigEditing({ state, emitEvent }: StepProps) {
 						labelText={t("configEditing.fieldAppEui")}
 						inputId="appEUI-otp"
 						field="appEUI"
-						value={state.context.deviceInfo.config.appEUI}
+						value={props.state.context.deviceInfo.config.appEUI}
 						showCopyButton
 						onValueChange={(value) =>
-							emitEvent({
+							props.emitEvent({
 								type: "config.changeField",
 								field: "appEUI",
 								value,
@@ -202,10 +202,10 @@ export default function StepConfigEditing({ state, emitEvent }: StepProps) {
 						labelText={t("configEditing.fieldDevEui")}
 						inputId="devEUI-otp"
 						field="devEUI"
-						value={state.context.deviceInfo.config.devEUI}
+						value={props.state.context.deviceInfo.config.devEUI}
 						showCopyButton
 						onValueChange={(value) =>
-							emitEvent({
+							props.emitEvent({
 								type: "config.changeField",
 								field: "devEUI",
 								value,
@@ -227,12 +227,12 @@ export default function StepConfigEditing({ state, emitEvent }: StepProps) {
 						<TextFieldHex
 							id="appKey-input"
 							name="appKey"
-							value={state.context.deviceInfo.config.appKey ?? ""}
+							value={props.state.context.deviceInfo.config.appKey ?? ""}
 							showCopyButton
 							showResetButton
 							onCanonicalChange={(next) => {
-								if (next !== (state.context.deviceInfo.config.appKey ?? "")) {
-									emitEvent({
+								if (next !== (props.state.context.deviceInfo.config.appKey ?? "")) {
+									props.emitEvent({
 										type: "config.changeField",
 										field: "appKey",
 										value: next,
@@ -268,7 +268,7 @@ export default function StepConfigEditing({ state, emitEvent }: StepProps) {
 						class="gap-1.5"
 						variant="outline"
 						size="sm"
-						onClick={() => emitEvent({ type: "config.clear" })}
+						onClick={() => props.emitEvent({ type: "config.clear" })}
 					>
 						<IconClearAll aria-hidden={true} size={16} strokeWidth={1.75} />
 						{t("configEditing.clear")}
@@ -288,8 +288,8 @@ export default function StepConfigEditing({ state, emitEvent }: StepProps) {
 						size="sm"
 						onClick={() =>
 							downloadConfigAsJson(
-								state.context.deviceInfo.config,
-								state.context.deviceInfo.configVersion,
+								props.state.context.deviceInfo.config,
+								props.state.context.deviceInfo.configVersion,
 							)
 						}
 					>
@@ -299,7 +299,7 @@ export default function StepConfigEditing({ state, emitEvent }: StepProps) {
 				</div>
 				<Button
 					class="gap-1.5 sm:min-w-[7rem]"
-					onClick={() => emitEvent({ type: "config.next" })}
+					onClick={() => props.emitEvent({ type: "config.next" })}
 				>
 					<IconDeviceFloppy aria-hidden={true} size={16} strokeWidth={1.75} />
 					{t("configEditing.saveToDevice")}

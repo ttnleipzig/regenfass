@@ -9,7 +9,6 @@ function ConfigurationStep() {
 	return (
 		<div class="space-y-4">
 			{/* Use shared Headline */}
-			{/* @ts-ignore: file context omitted */}
 			<div>
 				{/* Replace raw h2 with Headline for consistent style */}
 			</div>

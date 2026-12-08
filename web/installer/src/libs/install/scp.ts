@@ -171,7 +171,7 @@ export const writeField = async (
 ): Promise<void> => {
 	adapter.start();
 
-	const promise = new Promise<void>((resolve, reject) => {
+	const promise = new Promise<void>((resolve, _reject) => {
 		setTimeout(() => {
 			adapter.stop();
 			resolve();

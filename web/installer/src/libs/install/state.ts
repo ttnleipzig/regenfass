@@ -93,12 +93,12 @@ const migrateConfiguration = async (
 	connection: SCPAdapter,
 	desiredVersion: number,
 ): Promise<DeviceInfo> => {
-	let info = await loadDeviceInfo(connection);
+	const info = await loadDeviceInfo(connection);
 
 	while (info.configVersion < desiredVersion) {
 		const nextVersion = info.configVersion + 1;
 
-		let nextConfigVersion = CONFIG_VERSIONS.find(
+		const nextConfigVersion = CONFIG_VERSIONS.find(
 			(v) => v.version === nextVersion,
 		);
 		if (!nextConfigVersion) {

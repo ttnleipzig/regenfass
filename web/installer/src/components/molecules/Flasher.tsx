@@ -110,10 +110,10 @@ function Flasher() {
 	);
 }
 
-function DevInfo({ info }: { info: DeviceInfo }) {
+function DevInfo(props: { info: DeviceInfo }) {
 	return (
 		<div>
-			<p>Connected to {info.chip}</p>
+			<p>Connected to {props.info.chip}</p>
 		</div>
 	);
 }

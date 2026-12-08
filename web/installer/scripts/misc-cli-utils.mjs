@@ -406,7 +406,7 @@ export function validateEmail(email) {
 export function validatePhone(phone) {
   if (!phone) return false;
   // Allow digits, spaces, +, -, (, )
-  const phoneRegex = /^[\d\s\+\-\(\)]+$/;
+  const phoneRegex = /^[\d\s+\-()]+$/;
   return phoneRegex.test(phone) && phone.replace(/\D/g, '').length >= 6;
 }
 

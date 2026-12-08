@@ -202,7 +202,7 @@ describe("Installer Integration Tests", () => {
             try {
               const config = JSON.parse(reader.result as string);
               resolve(config);
-            } catch (error) {
+            } catch (_error) {
               reject(new Error("Invalid JSON format"));
             }
           };
