@@ -40,7 +40,7 @@ jobs:
         run: |
           test -n "$NETLIFY_AUTH_TOKEN"
           test -n "$NETLIFY_SITE_ID"
-          CI=true pnpm dlx netlify-cli@23 deploy \
+          CI=true pnpm --package=netlify-cli@23 dlx netlify deploy \
             --dir=web/installer/dist \
             --filter @ttnleipzig/regenfass-installer \
             --alias="installer-pr-$PR_NUMBER" \
