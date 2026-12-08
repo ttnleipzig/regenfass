@@ -164,6 +164,37 @@ export const readField = async (
 	return promise;
 };
 
+export const readOptionalField = async (
+	adapter: SCPAdapter,
+	field: string
+): Promise<string | null> => {
+	adapter.start();
+
+	const promise = new Promise<string | null>((resolve) => {
+		let settled = false;
+		const settle = (value: string | null) => {
+			if (settled) return;
+			settled = true;
+			adapter.stop();
+			resolve(value);
+		};
+
+		adapter.on("line", (line) => {
+			if (line.type !== SDPLineType.SET) return;
+			if (line.key === field) settle(line.value.trim());
+			else if (line.key === "error") settle(null);
+		});
+
+		adapter.on("done", () => settle(null));
+
+		setTimeout(() => settle(null), 5000);
+	});
+
+	adapter.write({ type: SDPLineType.GET, key: field });
+
+	return promise;
+};
+
 export const writeField = async (
 	adapter: SCPAdapter,
 	field: string,
