@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import handler from "../../../homepage/netlify/functions/newsletter-subscribe.ts";
+import handler, { config } from "../../../homepage/netlify/functions/newsletter-subscribe.ts";
 
 const event = (body: string) =>
 	new Request("https://regenfass.eu/.netlify/functions/newsletter-subscribe", {
@@ -161,6 +161,11 @@ describe("newsletter-subscribe function", () => {
 		expect(errorSpy).toHaveBeenCalled();
 		const logged = errorSpy.mock.calls.map((args) => args.map((arg) => String(arg)).join(" ")).join("\n");
 		expect(logged).not.toContain("person@example.com");
+	});
+
+	it("rate-limits requests per client IP without changing the function URL", () => {
+		expect(config.rateLimit).toEqual({ windowLimit: 5, windowSize: 60, aggregateBy: ["ip", "domain"] });
+		expect(config).not.toHaveProperty("path");
 	});
 
 	it("rejects unsupported languages before calling Listmonk", async () => {

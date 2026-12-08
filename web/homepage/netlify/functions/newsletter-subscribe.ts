@@ -1,4 +1,13 @@
-import type { Context } from "@netlify/functions";
+import type { Config, Context } from "@netlify/functions";
+
+// Limits repeat submits per client IP, because an accepted request can make Listmonk send an opt-in email.
+export const config: Config = {
+	rateLimit: {
+		windowLimit: 5,
+		windowSize: 60,
+		aggregateBy: ["ip", "domain"],
+	},
+};
 
 type Subscriber = {
 	id: number;
