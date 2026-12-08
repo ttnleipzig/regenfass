@@ -1,0 +1,121 @@
+{{ define "header" }}
+<!doctype html>
+<html lang="{{ if eq .Subscriber.Attribs.language "en" }}en{{ else }}de{{ end }}">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+    <base target="_blank">
+    <style>
+        body { margin:0; padding:0; background:#ffffff; color:#1E2A45; font:16px/1.6 Arial,Helvetica,sans-serif; }
+        table { border-collapse:collapse; }
+        img { border:0; display:block; max-width:100%; }
+        a { color:#006B5F; }
+        .email-shell { width:100%; background:#ffffff; }
+        .email-container { width:600px; max-width:600px; }
+        .email-content { padding:28px 0 36px; }
+        .email-content h1,.email-content h2,.email-content h3 { color:#1E2A45; line-height:1.2; }
+        .email-content h2 { margin:0 0 20px; font-size:28px; }
+        .email-content p { margin:0 0 18px; }
+        .email-content ul { margin:0 0 22px; padding-left:22px; }
+        .button { display:inline-block; padding:13px 22px; border-radius:4px; background:#006B5F; color:#ffffff !important; font-weight:bold; text-decoration:none; }
+        .alpha-badge { display:inline-block; padding:2px 6px; background:#F4D35E; color:#1E2A45 !important; font:bold 10px/1.2 Arial,Helvetica,sans-serif; letter-spacing:.12em; text-decoration:none; }
+        .email-footer { background:#ffffff; color:#1E2A45; }
+        .email-footer a { color:#006B5F; }
+        .footer-divider { border-top:1px solid #CCD3DE; }
+        .footer-waterline { background:#ffffff; }
+        .footer-controls { background:#ffffff; color:#667085; }
+        .footer-controls a { color:#667085; }
+        .logo-light { display:none; }
+        @media (prefers-color-scheme:dark) {
+            body,.email-shell { background:#1E2A45 !important; color:#ffffff !important; }
+            .email-content h1,.email-content h2,.email-content h3 { color:#ffffff !important; }
+            .email-content a { color:#55D6E8 !important; }
+            .email-footer { background:#1E2A45 !important; color:#ffffff !important; }
+            .email-footer a { color:#ffffff !important; }
+            .footer-divider { border-color:#5A6B8C !important; }
+            .footer-waterline { background:#1E2A45 !important; }
+            .footer-controls { background:#1E2A45 !important; color:#ffffff !important; }
+            .footer-controls a { color:#ffffff !important; }
+            .logo-dark { display:none !important; }
+            .logo-light { display:block !important; }
+        }
+        @media screen and (max-width:620px) {
+            .email-container { width:100% !important; max-width:100% !important; }
+            .email-gutter { padding-left:20px !important; padding-right:20px !important; }
+            .email-content { padding-top:24px !important; padding-bottom:28px !important; }
+            .email-footer-inner { padding-left:20px !important; padding-right:20px !important; }
+        }
+    </style>
+</head>
+<body bgcolor="#ffffff" style="margin:0;padding:0;background:#ffffff;color:#1E2A45;font:16px/1.6 Arial,Helvetica,sans-serif;">
+<table class="email-shell" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;background:#ffffff;">
+    <tr>
+        <td align="center" class="email-gutter" style="padding:24px 20px 0;">
+            <table class="email-container" role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+                <tr>
+                    <td style="padding:0 0 22px;border-bottom:1px solid #CCD3DE;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                                <td align="left" valign="middle">
+                                    <a href="{{ if eq .Subscriber.Attribs.language "en" }}https://regenfass.eu/en{{ else }}https://regenfass.eu/de{{ end }}" style="text-decoration:none;">
+                                        <img class="logo-dark" src="https://brand.regenfass.eu/logos/horizontal/regenfass-horizontal-dark-200x50.png" alt="Regenfass" width="200" height="50" style="display:block;width:200px;height:50px;">
+                                        <img class="logo-light" src="https://brand.regenfass.eu/logos/horizontal/regenfass-horizontal-light-200x50.png" alt="" width="200" height="50" style="display:none;width:200px;height:50px;">
+                                    </a>
+                                </td>
+                                <td align="right" valign="middle" style="padding-left:12px;white-space:nowrap;">
+                                    <a class="alpha-badge" href="{{ if eq .Subscriber.Attribs.language "en" }}https://regenfass.eu/en/beta-testers{{ else }}https://regenfass.eu/de/beta-testers{{ end }}">ALPHA</a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr><td class="email-content"> 
+{{ end }}
+
+{{ define "footer" }}
+                </td></tr>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td align="center" class="email-footer email-gutter" bgcolor="#ffffff" style="padding:36px 20px 0;background:#ffffff;color:#1E2A45;">
+            <table class="email-container email-footer-inner" role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+                <tr><td style="padding-bottom:20px;">
+                    <img class="logo-dark" src="https://brand.regenfass.eu/logos/horizontal/regenfass-horizontal-dark-200x50.png" alt="Regenfass" width="200" height="50" style="display:block;width:200px;height:50px;">
+                    <img class="logo-light" src="https://brand.regenfass.eu/logos/horizontal/regenfass-horizontal-light-200x50.png" alt="" width="200" height="50" style="display:none;width:200px;height:50px;">
+                </td></tr>
+                <tr><td style="padding-bottom:16px;font-size:14px;line-height:1.6;">
+                    <strong>{{ if eq .Subscriber.Attribs.language "en" }}Contact{{ else }}Kontakt{{ end }}</strong><br>
+                    Hardenbergstraße 48<br>
+                    04275 Leipzig, {{ if eq .Subscriber.Attribs.language "en" }}Germany{{ else }}Deutschland{{ end }}<br>
+                    {{ if eq .Subscriber.Attribs.language "en" }}Email{{ else }}E-Mail{{ end }}: <a href="mailto:kontakt@ttn-leipzig.de">kontakt@ttn-leipzig.de</a><br>
+                    {{ if eq .Subscriber.Attribs.language "en" }}Phone{{ else }}Tel{{ end }}: <a href="tel:+491707353067">+49 170 7353 067</a>
+                </td></tr>
+                <tr><td class="footer-divider" style="padding:18px 0;font-size:13px;line-height:1.5;">
+                    {{ if eq .Subscriber.Attribs.language "en" }}Represented by André Lademann{{ else }}Vertreten durch André Lademann{{ end }}
+                </td></tr>
+                <tr><td style="padding:0 0 22px;font-size:13px;line-height:1.6;">
+                    <a href="{{ if eq .Subscriber.Attribs.language "en" }}https://regenfass.eu/en{{ else }}https://regenfass.eu/de{{ end }}">{{ if eq .Subscriber.Attribs.language "en" }}Project site{{ else }}Projektseite{{ end }}</a> ·
+                    <a href="{{ if eq .Subscriber.Attribs.language "en" }}https://docs.regenfass.eu/en{{ else }}https://docs.regenfass.eu/de{{ end }}">{{ if eq .Subscriber.Attribs.language "en" }}Docs{{ else }}Doku{{ end }}</a> ·
+                    <a href="{{ if eq .Subscriber.Attribs.language "en" }}https://regenfass.eu/en/imprint{{ else }}https://regenfass.eu/de/imprint{{ end }}">{{ if eq .Subscriber.Attribs.language "en" }}Imprint{{ else }}Impressum{{ end }}</a> ·
+                    <a href="{{ if eq .Subscriber.Attribs.language "en" }}https://regenfass.eu/en/beta-testers{{ else }}https://regenfass.eu/de/beta-testers{{ end }}">{{ if eq .Subscriber.Attribs.language "en" }}Beta testers{{ else }}Beta-Tester{{ end }}</a>
+                </td></tr>
+            </table>
+        </td>
+    </tr>
+    <tr><td align="center" class="footer-waterline" bgcolor="#ffffff" style="background:#ffffff;line-height:0;font-size:0;padding:0;">
+        <table role="presentation" align="center" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:100%;background:transparent;">
+            <tr><td align="center" style="background:transparent;line-height:0;font-size:0;padding:0;">
+                <img src="https://brand.regenfass.eu/backgrounds/waterline-strip-wide.png?v=3" alt="" width="600" height="56" style="display:block;width:600px;max-width:100%;height:56px;background:transparent;border:0;line-height:0;font-size:0;">
+            </td></tr>
+        </table>
+    </td></tr>
+    <tr><td align="center" class="footer-controls" bgcolor="#ffffff" style="padding:18px 20px 24px;background:#ffffff;color:#667085;font-size:12px;line-height:1.6;">
+        {{ if eq .Subscriber.Attribs.language "en" }}<a href="{{ .UnsubURL }}?manage=true" style="color:#667085;">Unsubscribe</a>{{ else }}<a href="{{ .UnsubURL }}?manage=true" style="color:#667085;">Abmelden</a>{{ end }}
+    </td></tr>
+</table>
+</body>
+</html>
+{{ end }}
