@@ -97,7 +97,8 @@ export default async (request: Request, _context: Context) => {
 					attribs: { ...subscriber.attribs, language },
 				}),
 			});
-			if (!subscriber.lists?.some((list) => list.id === settings.listId)) {
+			const listStatus = subscriber.lists?.find((list) => list.id === settings.listId)?.subscription_status;
+			if (!listStatus || listStatus === "unsubscribed") {
 				await listmonkRequest(language, "/api/subscribers/lists", {
 					method: "PUT",
 					body: JSON.stringify({
@@ -107,6 +108,9 @@ export default async (request: Request, _context: Context) => {
 						status: "unconfirmed",
 					}),
 				});
+			}
+			if (listStatus !== "confirmed") {
+				await listmonkRequest(language, `/api/subscribers/${subscriber.id}/optin`, { method: "POST" });
 			}
 		} else {
 			await listmonkRequest(language, "/api/subscribers", {
