@@ -33,6 +33,12 @@ When in doubt, limit changes to the area the task actually touches (firmware vs 
 - Use **pnpm** for Node work. Root pins `packageManager: pnpm@11.24.0`.
 - **Install from the repository root**: `pnpm install` (workspace covers `web/*`).
 - Run scripts via root helpers (`pnpm dev:installer`, `pnpm build`, `pnpm test`, `pnpm lint`) or filters (`pnpm --filter @ttnleipzig/regenfass-installer …`), or `cd web/installer && pnpm …`.
+- Root scripts for a single app:
+  - `pnpm build:installer`: build only the installer.
+  - `pnpm build:homepage`: build only the homepage.
+  - `pnpm build:docs`: build only the docs site.
+  - `pnpm build:playground`: build only the playground.
+  - `pnpm test:playground`: run the playground tests with coverage.
 - Typical installer workflows: `pnpm dev` / `build` / `test:run` / `lint` from `web/installer`.
 - Firmware: `pio run` (from `firmware/`, PlatformIO).
 - Component docs generation (installer): `pnpm docs:components` (and playground registry: `pnpm playground:registry` when adding components).

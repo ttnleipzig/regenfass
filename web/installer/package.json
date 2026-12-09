@@ -39,7 +39,7 @@
     "jszip": "^3.10.1",
     "lucide-solid": "^0.543.0",
     "solid-icons": "^1.1.0",
-    "solid-js": "^1.9.9",
+    "solid-js": "^1.9.18",
     "tailwind-merge": "^3.3.1",
     "tiny-node-eventemitter": "^1.0.6",
     "xstate": "^5.21.0"
