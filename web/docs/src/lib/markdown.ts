@@ -42,9 +42,14 @@ function slugify(text: string): string {
     .replace(/\s+/g, "-");
 }
 
+/** Element id for a rendered heading; shared by the renderer and the search index. */
+export function headingId(text: string): string {
+  return slugify(text.replace(/<[^>]+>/g, ""));
+}
+
 const renderer = new Renderer();
 renderer.heading = ({ text, depth }) => {
-  const id = slugify(text.replace(/<[^>]+>/g, ""));
+  const id = headingId(text);
   return `<h${depth} id="${id}">${text}</h${depth}>`;
 };
 
