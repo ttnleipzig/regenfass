@@ -61,7 +61,7 @@ export default function Newsletter(props: NewsletterProps = {}) {
 				<AlertInline variant="info" class="max-w-xl" role="status">
 					<AlertTitle>{t("newsletter.successTitle")}</AlertTitle>
 					<AlertDescription class="mt-1">
-						{t("newsletter.successBodyBefore")} {submittedEmail()} {t("newsletter.successBodyAfter")}
+						{t("newsletter.successBody", { email: submittedEmail() })}
 					</AlertDescription>
 				</AlertInline>
 			) : (

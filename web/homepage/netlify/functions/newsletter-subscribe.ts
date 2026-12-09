@@ -107,6 +107,10 @@ export default async (request: Request, _context: Context) => {
 						status: "unconfirmed",
 					}),
 				});
+				// Adding to a list does not send the opt-in mail, so request it explicitly.
+				if (subscriber.status !== "blocklisted") {
+					await listmonkRequest(language, `/api/subscribers/${subscriber.id}/optin`, { method: "POST" });
+				}
 			}
 		} else {
 			await listmonkRequest(language, "/api/subscribers", {
