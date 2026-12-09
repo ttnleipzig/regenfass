@@ -1,5 +1,48 @@
 # Changelog
 
+## [0.0.5](https://github.com/ttnleipzig/regenfass/compare/0.0.4...0.0.5) (2026-12-09)
+
+
+### Features
+
+* **docs:** add client-side search index ([1bf6bc1](https://github.com/ttnleipzig/regenfass/commit/1bf6bc11de96dcd7c69a58b6ed311a9063dacb9c))
+* **docs:** add Cmd+K search dialog and header button ([607001e](https://github.com/ttnleipzig/regenfass/commit/607001ec013dd5108e441361d3f15cf2995c99d3))
+* **listmonk:** add branded base template for system emails ([ebb278c](https://github.com/ttnleipzig/regenfass/commit/ebb278c72d1d49fcdedb0c966c0efae739f3098c))
+
+
+### Documentation
+
+* **docs:** describe the search feature ([6074f49](https://github.com/ttnleipzig/regenfass/commit/6074f49414ef90a2bb7be3a5692330e1f19b6afa))
+* **env:** document Onshape and Outline MCP variables ([ba3f0f9](https://github.com/ttnleipzig/regenfass/commit/ba3f0f9b579e8f291d1961a79744a165f8feba77))
+* fix pnpm version in AGENTS.md ([1726373](https://github.com/ttnleipzig/regenfass/commit/17263734524bdfe0020015e4b140958429a2ff83))
+* list root build and test scripts in AGENTS.md ([c11e630](https://github.com/ttnleipzig/regenfass/commit/c11e63015e270ec9abc5ce59bfe602a67c58d7c9))
+
+
+### Refactoring
+
+* **docs:** export heading id helper ([e46e4aa](https://github.com/ttnleipzig/regenfass/commit/e46e4aacde0d89fdd95374074ebb455699a80b6a))
+
+
+### Build
+
+* add factory:dashboard script ([4a19625](https://github.com/ttnleipzig/regenfass/commit/4a19625e00160d06217cc61f4a421c36c9ca2ca8))
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([a616957](https://github.com/ttnleipzig/regenfass/commit/a616957b06214913e3e09502bb53d4c4ef32a11e))
+* **deps:** bump ws from 8.21.1 to 8.23.1 ([5f60337](https://github.com/ttnleipzig/regenfass/commit/5f6033740e0e6251a0ca3a437d4bc077764659fc))
+* **deps:** update solid-js to ^1.9.18 to fix seroval advisory ([1e5ea98](https://github.com/ttnleipzig/regenfass/commit/1e5ea987d294f2cf2daac58c7063064f22663cc9))
+* **docs:** add lucide-solid dependency ([b3dba40](https://github.com/ttnleipzig/regenfass/commit/b3dba402fcd738e37e9fd047a09361fd3ee3c2a0))
+* **installer:** align pnpm version with root ([617e4f3](https://github.com/ttnleipzig/regenfass/commit/617e4f36d6dcb182799bb380142554bdeeddedf0))
+
+
+### Continuous Integration
+
+* **installer:** enable ESLint and pull request previews ([#62](https://github.com/ttnleipzig/regenfass/issues/62)) ([a4bdc58](https://github.com/ttnleipzig/regenfass/commit/a4bdc58c68abad5b30302ab5ca0a9092517a62b1))
+
+
+### Chores
+
+* ignore macOS .DS_Store files ([3d3422f](https://github.com/ttnleipzig/regenfass/commit/3d3422f73c6ba006b2e533143ecb054211687717))
+* merge main into factory/003-add-cmd-k-search ([efeac19](https://github.com/ttnleipzig/regenfass/commit/efeac199653cb1f2c97988b6ef84eca0edb17509))
+
 ## [0.0.4](https://github.com/ttnleipzig/regenfass/compare/0.0.3...0.0.4) (2026-12-08)
 
 
