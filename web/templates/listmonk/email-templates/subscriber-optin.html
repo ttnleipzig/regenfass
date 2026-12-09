@@ -7,7 +7,7 @@
 <p>Please confirm your subscription to the following list:</p>
 {{ else }}
 <h2>Bestätige deine Anmeldung</h2>
-<p>Willkommen {{ .Subscriber.FirstName }}!</p>
+<p>Willkommen{{ with .Subscriber.FirstName }}, {{ . }}{{ end }}!</p>
 <p>Bitte bestätige deine Anmeldung für die folgende Liste:</p>
 {{ end }}
 <ul>
@@ -27,5 +27,5 @@
 <p><a href="{{ .OptinURL }}" class="button">Anmeldung bestätigen</a></p>
 {{ end }}
 </div>
-{{ template "footer" }}
+{{ template "footer" . }}
 {{ end }}
