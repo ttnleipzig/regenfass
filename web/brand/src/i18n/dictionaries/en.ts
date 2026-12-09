@@ -24,8 +24,7 @@ export type BrandDictionary = {
 		listLabel: string;
 		subscribe: string;
 		successTitle: string;
-		successBodyBefore: string;
-		successBodyAfter: string;
+		successBody: string;
 		error: string;
 	};
 	betaTester: {
@@ -89,10 +88,8 @@ export const brandDictEn: BrandDictionary = {
 		listLabel: "regenfass News",
 		subscribe: "Subscribe",
 		successTitle: "Almost done",
-		successBodyBefore:
-			"We sent a confirmation email to",
-		successBodyAfter:
-			"Click the link in that email to finish your subscription.",
+		successBody:
+			"We sent a confirmation email to {{email}}. Click the link in that email to finish your subscription.",
 		error: "We couldn't complete the subscription. Please try again.",
 	},
 	betaTester: {

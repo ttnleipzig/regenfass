@@ -26,10 +26,8 @@ export const brandDictDe: BrandDictionary = {
 		listLabel: "regenfass News",
 		subscribe: "Abonnieren",
 		successTitle: "Fast fertig",
-		successBodyBefore:
-			"Wir haben dir eine Bestätigungs-E-Mail an",
-		successBodyAfter:
-			"geschickt. Klick auf den Link in der E-Mail, um die Anmeldung abzuschließen.",
+		successBody:
+			"Wir haben dir eine Bestätigungs-E-Mail an {{email}} geschickt. Klick auf den Link in der E-Mail, um die Anmeldung abzuschließen.",
 		error: "Die Anmeldung konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
 	},
 	betaTester: {
