@@ -12,9 +12,13 @@ flowchart LR
     Form[Newsletter subscription form]
   end
 
+  Function[Netlify Function newsletter-subscribe]
+
   subgraph Listmonk [Self-hosted Listmonk]
-    Subscription[Subscription endpoint]
-    List[Regenfass News list]
+    API[Authenticated API]
+    ListDe[German news list]
+    ListEn[English news list]
+    Optin[Opt-in mail]
     Campaign[Campaign management]
   end
 
@@ -23,9 +27,14 @@ flowchart LR
 
   Website --> Form
   Installer --> Form
-  Form -->|HTTPS POST| Subscription
-  Subscription --> List
-  List --> Campaign
+  Form -->|HTTPS POST: email, language, list| Function
+  Function -->|Upsert subscriber with attribs.language| API
+  API -->|language = de| ListDe
+  API -->|language = en| ListEn
+  API --> Optin
+  ListDe --> Campaign
+  ListEn --> Campaign
+  Optin -->|SMTP| Brevo
   Campaign -->|SMTP| Brevo
   Brevo -->|Email delivery| Recipients
 ```
@@ -36,23 +45,41 @@ Listmonk is the central system for newsletter subscriptions, list membership, an
 
 ### Newsletter form
 
-The shared Regenfass brand package provides the newsletter form used by the web applications. The form submits the subscriber's email address directly to the public Listmonk subscription endpoint:
+The shared Regenfass brand package provides the newsletter form used by the web applications. The form does not talk to Listmonk directly. It posts the subscriber's email address, the active `de` or `en` locale and the matching list key (`news-de` or `news-en`) to the homepage Netlify Function `newsletter-subscribe`.
 
-<https://news.regenfass.eu/subscription/form>
+### Netlify Function `newsletter-subscribe`
 
-The shared form offers the **Regenfass News** list and sends the current `de` or `en` locale to the central homepage Netlify Function. The function validates the request and uses the authenticated Listmonk API to store the locale as the subscriber attribute `language`. Listmonk then handles the subscription workflow and list membership.
+The function lives in the homepage app and is the only part that talks to Listmonk. It:
+
+- accepts requests only from the Regenfass web apps;
+- validates the email address and the language (`de` or `en`);
+- picks the German or English news list from its configuration;
+- looks up the subscriber through the authenticated Listmonk API and creates or updates them; and
+- stores the language as the subscriber attribute `attribs.language`.
+
+The function reads its settings from environment variables. Real values stay in the Netlify environment and are never committed:
+
+| Variable                   | Purpose                                  |
+| -------------------------- | ---------------------------------------- |
+| `LISTMONK_URL`             | Base URL of the Listmonk instance        |
+| `LISTMONK_API_USER`        | Listmonk API user                        |
+| `LISTMONK_API_TOKEN`       | Token of that API user                   |
+| `LISTMONK_NEWS_DE_LIST_ID` | ID of the German news list in Listmonk   |
+| `LISTMONK_NEWS_EN_LIST_ID` | ID of the English news list in Listmonk  |
 
 ### Self-hosted Listmonk
 
 Listmonk is responsible for:
 
 - storing and managing newsletter subscribers;
-- assigning subscribers to the **Regenfass News** list;
+- assigning subscribers to the German or English news list;
 - handling subscriptions and unsubscribes;
 - preparing and managing newsletter campaigns; and
 - handing outgoing messages to the configured SMTP service.
 
 Subscriber language is stored in the JSON attribute `attribs.language`. Campaign and system templates use this value to render German or English content. Missing or unknown values intentionally fall back to German for existing subscribers.
+
+The opt-in mail templates are kept in the repository under `web/templates/listmonk/email-templates/`. They branch on `attribs.language` and fall back to German. After changing them, copy them to the live Listmonk instance as described in `web/templates/listmonk/README.md`.
 
 The Listmonk installation is self-hosted. Its administration interface is the place to maintain lists, review subscribers, and manage newsletter campaigns.
 
@@ -69,9 +96,11 @@ Brevo administration and automation settings are available at:
 ### A new subscription
 
 1. A visitor opens the newsletter form on the homepage, documentation site, or installer.
-2. The form sends the email address and active locale to the central subscription function over HTTPS.
-3. The function validates the request and upserts the subscriber through the authenticated Listmonk API.
-4. Listmonk adds the subscriber to the **Regenfass News** list and applies its configured subscription process.
+2. The form sends the email address, the active locale and the list key to the `newsletter-subscribe` function over HTTPS.
+3. The function validates the request and looks up the email address through the authenticated Listmonk API.
+4. For a new subscriber, the function creates them on the list for their language with `attribs.language` set and without pre-confirming the subscription. Listmonk then sends the opt-in mail.
+5. For an existing subscriber, the function updates `attribs.language` to the language of this signup and keeps their other attributes. If they are not yet on the list for that language, the function adds them as unconfirmed and asks Listmonk to send the opt-in mail. If they are already on that list, nothing else happens.
+6. The subscriber clicks the link in the opt-in mail, and Listmonk confirms the subscription.
 
 ### Maintaining the list
 
@@ -97,6 +126,6 @@ When changing this setup, review both the Listmonk configuration and the Brevo S
 
 ## Useful links
 
-- [Public newsletter subscription form](https://news.regenfass.eu/subscription/form)
+- [Listmonk public subscription page](https://news.regenfass.eu/subscription/form) (not used by the Regenfass web apps)
 - [Brevo automation dashboard](https://app.brevo.com/automation/automations)
 - [Listmonk documentation](https://listmonk.app/docs/)
