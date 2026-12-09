@@ -2,12 +2,20 @@ import type { ParentProps } from "solid-js";
 import { Router, Route } from "@solidjs/router";
 import { AppShell, Footer, Header } from "@regenfass/brand";
 import { DocPage } from "./components/DocPage";
+import { DocsSearch } from "./components/DocsSearch";
 import { HEADER_NAV } from "./lib/nav";
 
 function Shell(props: ParentProps) {
   return (
     <AppShell
-      header={<Header title="regenfass" titleSuffix="Docs" navItems={HEADER_NAV} />}
+      header={
+        <Header
+          title="regenfass"
+          titleSuffix="Docs"
+          navItems={HEADER_NAV}
+          trailing={<DocsSearch />}
+        />
+      }
       footer={<Footer />}
       mainClass="flex flex-col"
     >
