@@ -21,14 +21,14 @@ tell the user; never work around it.
 ## The pipeline
 
 ```
-intake (fable)     → ACCEPT (scope possibly changed) | NEEDS-INFO | REJECT, posted as an issue comment
-route (script)     → reviewers + models from risk/surfaces via config.json
-worktree           → factory/<job-id> from origin/<base>
-spec-writer (opus) → spec.md
-builder (opus)     → commits; the first push opens a draft PR "Closes #<n>"
-gate (script)      → checks.sh; FAIL → builder gets the log, no reviewers spawned
-reviewers (routed) → parallel, WAIT FOR ALL; CHANGES → builder → gate → reviewers
-approver (opus)    → APPROVE: sync origin/<base>, gate, gh pr merge
+intake (sonnet)      → ACCEPT (scope possibly changed) | NEEDS-INFO | REJECT, posted as an issue comment
+route (script)       → reviewers + models from risk/surfaces via config.json
+worktree             → factory/<job-id> from origin/<base>
+spec-writer (sonnet) → spec.md
+builder (sonnet)     → commits; the first push opens a draft PR "Closes #<n>"
+gate (script)        → checks.sh; FAIL → builder gets the log, no reviewers spawned
+reviewers (routed)   → parallel, WAIT FOR ALL; CHANGES → builder → gate → reviewers
+approver (sonnet)    → APPROVE: sync origin/<base>, gate, gh pr merge
                      ESCALATE: PR ready, decision as PR comment, label factory:needs-human
 ```
 
